@@ -57,11 +57,38 @@ function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    // Basic Validation
+    const requiredFields = ['destination', 'tripType', 'vehicleType', 'departureDate', 'customerName', 'phone', 'email'];
+    const missingFields = requiredFields.filter(field => !formData[field]);
+    
+    if (missingFields.length > 0) {
+      alert(`Please fill in all required fields: ${missingFields.join(', ')}`);
+      return;
+    }
+
     setIsSubmitting(true);
     // Simulate API call
     setTimeout(() => {
       alert('Enquiry Sent Successfully! Our team will contact you shortly.');
       setIsSubmitting(false);
+      // Reset form
+      setFormData({
+        destination: '',
+        tripType: '',
+        vehicleType: '',
+        vehicleName: '',
+        departureDate: '',
+        departureTime: { hour: '1', min: '00', period: 'AM' },
+        arrivalDate: '',
+        arrivalTime: { hour: '1', min: '00', period: 'AM' },
+        pickupPoint: '',
+        customerName: '',
+        phone: '',
+        email: '',
+        notes: ''
+      });
+      setStops([]);
     }, 1500);
   };
 
@@ -100,6 +127,7 @@ function App() {
                 <label>Destination</label>
                 <select 
                   className="input-field" 
+                  autoComplete="off"
                   name="destination"
                   value={formData.destination}
                   onChange={handleInputChange}
@@ -116,6 +144,7 @@ function App() {
                 <label>Trip Type</label>
                 <select 
                   className="input-field" 
+                  autoComplete="off"
                   name="tripType"
                   value={formData.tripType}
                   onChange={handleInputChange}
@@ -130,6 +159,7 @@ function App() {
                 <label>Vehicle Type</label>
                 <select 
                   className="input-field" 
+                  autoComplete="off"
                   name="vehicleType"
                   value={formData.vehicleType}
                   onChange={handleInputChange}
@@ -145,6 +175,7 @@ function App() {
                 <label>Vehicle Name</label>
                 <select 
                   className="input-field" 
+                  autoComplete="off"
                   name="vehicleName"
                   value={formData.vehicleName}
                   onChange={handleInputChange}
@@ -164,6 +195,7 @@ function App() {
                 <input 
                   type="date" 
                   className="input-field" 
+                  autoComplete="off"
                   name="departureDate"
                   value={formData.departureDate}
                   onChange={handleInputChange}
@@ -175,6 +207,7 @@ function App() {
                   <div className="input-wrapper select-wrapper" style={{ marginTop: 0 }}>
                     <select 
                       className="input-field" 
+                  autoComplete="off"
                       value={formData.departureTime.hour}
                       onChange={(e) => handleTimeChange('departureTime', 'hour', e.target.value)}
                     >
@@ -186,6 +219,7 @@ function App() {
                   <div className="input-wrapper select-wrapper" style={{ marginTop: 0 }}>
                     <select 
                       className="input-field" 
+                  autoComplete="off"
                       value={formData.departureTime.min}
                       onChange={(e) => handleTimeChange('departureTime', 'min', e.target.value)}
                     >
@@ -196,6 +230,7 @@ function App() {
                   <div className="input-wrapper select-wrapper" style={{ marginTop: 0 }}>
                     <select 
                       className="input-field" 
+                  autoComplete="off"
                       value={formData.departureTime.period}
                       onChange={(e) => handleTimeChange('departureTime', 'period', e.target.value)}
                     >
@@ -211,6 +246,7 @@ function App() {
                 <input 
                   type="date" 
                   className="input-field" 
+                  autoComplete="off"
                   name="arrivalDate"
                   value={formData.arrivalDate}
                   onChange={handleInputChange}
@@ -222,6 +258,7 @@ function App() {
                   <div className="input-wrapper select-wrapper" style={{ marginTop: 0 }}>
                     <select 
                       className="input-field" 
+                  autoComplete="off"
                       value={formData.arrivalTime.hour}
                       onChange={(e) => handleTimeChange('arrivalTime', 'hour', e.target.value)}
                     >
@@ -233,6 +270,7 @@ function App() {
                   <div className="input-wrapper select-wrapper" style={{ marginTop: 0 }}>
                     <select 
                       className="input-field" 
+                  autoComplete="off"
                       value={formData.arrivalTime.min}
                       onChange={(e) => handleTimeChange('arrivalTime', 'min', e.target.value)}
                     >
@@ -243,6 +281,7 @@ function App() {
                   <div className="input-wrapper select-wrapper" style={{ marginTop: 0 }}>
                     <select 
                       className="input-field" 
+                  autoComplete="off"
                       value={formData.arrivalTime.period}
                       onChange={(e) => handleTimeChange('arrivalTime', 'period', e.target.value)}
                     >
@@ -257,6 +296,7 @@ function App() {
                 <input 
                   type="text" 
                   className="input-field" 
+                  autoComplete="off"
                   placeholder="Enter Pickup Point" 
                   name="pickupPoint"
                   value={formData.pickupPoint}
@@ -272,6 +312,7 @@ function App() {
                   <input 
                     type="text" 
                     className="input-field" 
+                  autoComplete="off"
                     placeholder={`Add Stop ${index + 1}`} 
                     value={stop}
                     onChange={(e) => handleStopChange(index, e.target.value)}
@@ -294,6 +335,7 @@ function App() {
                 <input 
                   type="text" 
                   className="input-field" 
+                  autoComplete="off"
                   placeholder="Full Name" 
                   name="customerName"
                   value={formData.customerName}
@@ -304,6 +346,7 @@ function App() {
                 <input 
                   type="text" 
                   className="input-field" 
+                  autoComplete="off"
                   placeholder="Phone Number" 
                   name="phone"
                   value={formData.phone}
@@ -314,6 +357,7 @@ function App() {
                 <input 
                   type="email" 
                   className="input-field" 
+                  autoComplete="off"
                   placeholder="Official Email Address" 
                   name="email"
                   value={formData.email}
@@ -324,6 +368,7 @@ function App() {
                 <label className="notes-label">NOTES</label>
                 <textarea 
                   className="input-field" 
+                  autoComplete="off"
                   placeholder="Type Here...." 
                   name="notes"
                   value={formData.notes}
@@ -677,20 +722,19 @@ function App() {
             {/* Card 1 */}
             <div className="destination-card">
               <div className="dest-image-wrapper">
-                <span className="popular-badge">Popular</span>
                 <img className="dest-image" src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&q=80&w=800" alt="Hawa Mahal Jaipur" />
               </div>
               <div className="dest-content">
                 <div className="dest-title">Delhi to Jaipur Bus Rental</div>
                 <div className="dest-duration">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                  5 Night 2 Days
+                  2 Days / 1 Night
                 </div>
                 <hr className="dest-divider" />
                 <div className="dest-footer">
                   <div>
                     <div className="dest-price-label">STARTS FROM</div>
-                    <div className="dest-price-value">₹25,000</div>
+                    <div className="dest-price-value">₹18,000</div>
                   </div>
                   <button className="btn-view-buses" onClick={() => handleBookNow('Jaipur')}>
                     View Buses
@@ -708,13 +752,13 @@ function App() {
                 <div className="dest-title">Delhi to Agra Bus Rental</div>
                 <div className="dest-duration">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                  5 Night 2 Days
+                  1 Day Trip
                 </div>
                 <hr className="dest-divider" />
                 <div className="dest-footer">
                   <div>
                     <div className="dest-price-label">STARTS FROM</div>
-                    <div className="dest-price-value">₹25,000</div>
+                    <div className="dest-price-value">₹12,000</div>
                   </div>
                   <button className="btn-view-buses" onClick={() => handleBookNow('Agra')}>
                     View Buses
@@ -732,13 +776,13 @@ function App() {
                 <div className="dest-title">Delhi to Chandigarh Bus Rental</div>
                 <div className="dest-duration">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                  5 Night 2 Days
+                  2 Days / 1 Night
                 </div>
                 <hr className="dest-divider" />
                 <div className="dest-footer">
                   <div>
                     <div className="dest-price-label">STARTS FROM</div>
-                    <div className="dest-price-value">₹25,000</div>
+                    <div className="dest-price-value">₹15,000</div>
                   </div>
                   <button className="btn-view-buses" onClick={() => handleBookNow('Chandigarh')}>
                     View Buses
@@ -756,13 +800,13 @@ function App() {
                 <div className="dest-title">Delhi to Manali Bus Rental</div>
                 <div className="dest-duration">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                  5 Night 2 Days
+                  4 Days / 3 Nights
                 </div>
                 <hr className="dest-divider" />
                 <div className="dest-footer">
                   <div>
                     <div className="dest-price-label">STARTS FROM</div>
-                    <div className="dest-price-value">₹25,000</div>
+                    <div className="dest-price-value">₹45,000</div>
                   </div>
                   <button className="btn-view-buses" onClick={() => handleBookNow('Manali')}>
                     View Buses
@@ -809,46 +853,161 @@ function App() {
           </div>
 
           <div className="related-bus-grid">
-            {[1, 2, 3, 4].map((i) => (
-              <div className="bus-card" key={i}>
-                <img 
-                  className="bus-card-image" 
-                  src="/bus-image.png" 
-                  alt="Bus" 
-                  onError={(e) => {
-                    e.target.src = 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=600&h=400';
-                  }} 
-                />
-                <div className="bus-card-content">
-                  <div className="bus-card-title">21 Sleeper (2+1) AC Deluxe Coach</div>
-                  <div className="bus-tags">
-                    <span className="bus-tag">💺 21 Seats</span>
-                    <span className="bus-tag">❄️ AC</span>
-                    <span className="bus-tag">🧳 30 Luggage</span>
-                    <span className="bus-tag">💧 Water Bottle</span>
+            <div className="bus-card">
+              <img 
+                className="bus-card-image" 
+                src="/bus-image.png" 
+                alt="21 Seater Bus" 
+                onError={(e) => {
+                  e.target.src = 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=600&h=400';
+                }} 
+              />
+              <div className="bus-card-content">
+                <div className="bus-card-title">21 Seater (2+1) AC Deluxe Coach</div>
+                <div className="bus-tags">
+                  <span className="bus-tag">💺 21 Seats</span>
+                  <span className="bus-tag">❄️ AC</span>
+                  <span className="bus-tag">🧳 30 Luggage</span>
+                  <span className="bus-tag">💧 Water Bottle</span>
+                </div>
+                <p className="bus-description">
+                  Compact & comfortable 21-seater coach ideal for small groups and wedding guests.
+                </p>
+                <div className="bus-pricing-info">
+                  <div className="price-line">
+                    Local (8hr/80km) - <span className="bold-green">₹12,000</span>
                   </div>
-                  <p className="bus-description">
-                    Luxury 22-seater coach perfect for weddings, corporate trips & weekend travel. Enjoy AC comfort, premium seats and a smooth ride.
-                  </p>
-                  <div className="bus-pricing-info">
-                    <div className="price-line">
-                      Local Price Starting 4hr/40km - <span className="strike">₹9500</span> <span className="bold-green">₹9500</span>
-                    </div>
-                    <div className="price-line">
-                      Outstation Price Min 300km/Day - <span className="strike">₹9500</span> <span className="bold-green">₹60</span> /per km
-                    </div>
-                  </div>
-                  <div className="bus-card-actions">
-                    <button className="btn-card-outline" onClick={() => handleBookNow('Inquiry')}>
-                      View Buses
-                    </button>
-                    <button className="btn-card-solid" onClick={() => handleBookNow('Inquiry')}>
-                      Book Now
-                    </button>
+                  <div className="price-line">
+                    Outstation (min 250km) - <span className="bold-green">₹45/km</span>
                   </div>
                 </div>
+                <div className="bus-card-actions">
+                  <button className="btn-card-outline" onClick={() => handleBookNow('21 Seater')}>
+                    View Details
+                  </button>
+                  <button className="btn-card-solid" onClick={() => handleBookNow('21 Seater')}>
+                    Book Now
+                  </button>
+                </div>
               </div>
-            ))}
+            </div>
+
+            <div className="bus-card">
+              <img 
+                className="bus-card-image" 
+                src="/bus-image.png" 
+                alt="27 Seater Bus" 
+                onError={(e) => {
+                  e.target.src = 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=600&h=400';
+                }} 
+              />
+              <div className="bus-card-content">
+                <div className="bus-card-title">27 Seater (2+2) AC Deluxe Coach</div>
+                <div className="bus-tags">
+                  <span className="bus-tag">💺 27 Seats</span>
+                  <span className="bus-tag">❄️ AC</span>
+                  <span className="bus-tag">🧳 40 Luggage</span>
+                  <span className="bus-tag">🎥 LED TV</span>
+                </div>
+                <p className="bus-description">
+                  Mid-size luxury coach with ample legroom, perfect for corporate events and school trips.
+                </p>
+                <div className="bus-pricing-info">
+                  <div className="price-line">
+                    Local (8hr/80km) - <span className="bold-green">₹14,000</span>
+                  </div>
+                  <div className="price-line">
+                    Outstation (min 250km) - <span className="bold-green">₹55/km</span>
+                  </div>
+                </div>
+                <div className="bus-card-actions">
+                  <button className="btn-card-outline" onClick={() => handleBookNow('27 Seater')}>
+                    View Details
+                  </button>
+                  <button className="btn-card-solid" onClick={() => handleBookNow('27 Seater')}>
+                    Book Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="bus-card">
+              <img 
+                className="bus-card-image" 
+                src="/bus-image.png" 
+                alt="41 Seater Bus" 
+                onError={(e) => {
+                  e.target.src = 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=600&h=400';
+                }} 
+              />
+              <div className="bus-card-content">
+                <div className="bus-card-title">41 Seater (2+2) AC Deluxe Coach</div>
+                <div className="bus-tags">
+                  <span className="bus-tag">💺 41 Seats</span>
+                  <span className="bus-tag">❄️ AC</span>
+                  <span className="bus-tag">🧳 Large</span>
+                  <span className="bus-tag">🎵 Music</span>
+                </div>
+                <p className="bus-description">
+                  Spacious 41-seater coach designed for large group tours and long-distance travel.
+                </p>
+                <div className="bus-pricing-info">
+                  <div className="price-line">
+                    Local (8hr/80km) - <span className="bold-green">₹18,000</span>
+                  </div>
+                  <div className="price-line">
+                    Outstation (min 250km) - <span className="bold-green">₹65/km</span>
+                  </div>
+                </div>
+                <div className="bus-card-actions">
+                  <button className="btn-card-outline" onClick={() => handleBookNow('41 Seater')}>
+                    View Details
+                  </button>
+                  <button className="btn-card-solid" onClick={() => handleBookNow('41 Seater')}>
+                    Book Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="bus-card">
+              <img 
+                className="bus-card-image" 
+                src="/bus-image.png" 
+                alt="Volvo Bus" 
+                onError={(e) => {
+                  e.target.src = 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=600&h=400';
+                }} 
+              />
+              <div className="bus-card-content">
+                <div className="bus-card-title">Volvo 45 Seater (2+2) AC Luxury</div>
+                <div className="bus-tags">
+                  <span className="bus-tag">💺 45 Seats</span>
+                  <span className="bus-tag">❄️ Dual AC</span>
+                  <span className="bus-tag">🛏️ Recliner</span>
+                  <span className="bus-tag">🚿 Washroom</span>
+                </div>
+                <p className="bus-description">
+                  Premium Volvo luxury coach with air-suspension and reclining seats for ultimate comfort.
+                </p>
+                <div className="bus-pricing-info">
+                  <div className="price-line">
+                    Local (8hr/80km) - <span className="bold-green">₹28,000</span>
+                  </div>
+                  <div className="price-line">
+                    Outstation (min 250km) - <span className="bold-green">₹110/km</span>
+                  </div>
+                </div>
+                <div className="bus-card-actions">
+                  <button className="btn-card-outline" onClick={() => handleBookNow('Volvo')}>
+                    View Details
+                  </button>
+                  <button className="btn-card-solid" onClick={() => handleBookNow('Volvo')}>
+                    Book Now
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
